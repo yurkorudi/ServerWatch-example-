@@ -1,5 +1,29 @@
 @import "tailwindcss";
 
+/* Design tokens → utilities like bg-canvas, border-line, text-muted, bg-accent */
+@theme {
+  --color-canvas: #080a09;
+  --color-canvas-alt: #0a0e0b;
+  --color-surface: #151b17;
+  --color-surface-raised: #1b231e;
+  --color-line: #232f27;
+  --color-accent: #20b76a;
+  --color-accent-hover: #1ca15d;
+  --color-ink: #f4f6f5;
+  --color-muted: #9eada4;
+  --color-dim: #63736a;
+  --color-telegram: #29a9eb;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-black transition-colors hover:bg-accent-hover;
+  }
+  .btn-ghost {
+    @apply whitespace-nowrap px-3.5 py-1.5 text-xs font-medium text-muted transition-colors hover:text-ink;
+  }
+}
+
 @layer base {
   :root {
     --bg-base: #080a09;

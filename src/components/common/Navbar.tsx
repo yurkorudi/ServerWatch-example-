@@ -1,107 +1,65 @@
-import React from 'react';
-import { useApp } from '../../context/AppContext';
-import { Server, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { LANDING_SECTIONS, PATHS, type LandingSection } from '../../routes/paths';
+import { useOnboarding } from '../../hooks/useOnboarding';
+import { Logo } from '../ui/Logo';
 
-interface NavbarProps {
-  onNavigateSection?: (sectionId: string) => void;
+interface NavItem {
+  readonly label: string;
+  readonly section: LandingSection;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onNavigateSection }) => {
-  const { setActiveView, setAuthModalOpen, setAuthModalMode, isLoggedIn } = useApp();
+const NAV_ITEMS: readonly NavItem[] = [
+  { label: 'Features', section: LANDING_SECTIONS.features },
+  { label: 'Technologies', section: LANDING_SECTIONS.technologies },
+  { label: 'How It Works', section: LANDING_SECTIONS.workflow },
+  { label: 'Pricing', section: LANDING_SECTIONS.pricing },
+  { label: 'FAQ', section: LANDING_SECTIONS.faq },
+];
 
-  const handleNavClick = (sectionId: string) => {
-    if (onNavigateSection) {
-      onNavigateSection(sectionId);
-    } else {
-      const el = document.getElementById(sectionId);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+export function Navbar() {
+  const { isLoggedIn, goToDashboard, openAuth } = useOnboarding();
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#080a09]/90 backdrop-blur-md border-b border-[#232f27]">
+    <header className="sticky top-0 z-40 w-full bg-canvas/90 backdrop-blur-md border-b border-line">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-8 px-6 py-4">
-        {/* Zone 1: Single text element wordmark */}
-        <button
-          onClick={() => setActiveView('landing')}
-          className="flex items-center gap-2.5 text-left focus:outline-none group"
-        >
-          <div className="w-8 h-8 rounded-lg bg-[#151b17] border border-[#232f27] flex items-center justify-center text-[#20b76a] group-hover:border-[#20b76a]/50 transition-colors">
-            <Server className="w-4 h-4" />
-          </div>
-          <span className="text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0">
-            ServerWatch
-          </span>
-        </button>
+        <Link to={PATHS.home} className="group focus:outline-none">
+          <Logo />
+        </Link>
 
-        {/* Zone 2: 4-5 concise single-line nav links */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#9eada4]">
-          <button
-            onClick={() => handleNavClick('features')}
-            className="hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            Features
-          </button>
-          <button
-            onClick={() => handleNavClick('technologies')}
-            className="hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            Technologies
-          </button>
-          <button
-            onClick={() => handleNavClick('workflow')}
-            className="hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            How It Works
-          </button>
-          <button
-            onClick={() => handleNavClick('pricing')}
-            className="hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            Pricing
-          </button>
-          <button
-            onClick={() => handleNavClick('faq')}
-            className="hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            FAQ
-          </button>
+        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.section}
+              to={{ pathname: PATHS.home, hash: item.section }}
+              className="hover:text-ink transition-colors whitespace-nowrap"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Link to={PATHS.docs} className="hover:text-ink transition-colors whitespace-nowrap">
+            Docs
+          </Link>
         </nav>
 
-        {/* Zone 3: 1 primary action */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           {isLoggedIn ? (
-            <button
-              onClick={() => setActiveView('dashboard')}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-black bg-[#20b76a] hover:bg-[#1ca15d] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
-            >
+            <button type="button" onClick={goToDashboard} className="btn-primary">
               <span>Go to Dashboard</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           ) : (
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => {
-                  setAuthModalMode('login');
-                  setAuthModalOpen(true);
-                }}
-                className="px-3.5 py-1.5 text-xs font-medium text-[#9eada4] hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
+            <>
+              <button type="button" onClick={() => openAuth('login')} className="btn-ghost">
                 Log In
               </button>
-              <button
-                onClick={() => {
-                  setAuthModalMode('register');
-                  setAuthModalOpen(true);
-                }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-black bg-[#20b76a] hover:bg-[#1ca15d] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>Get Started</span>
+              <button type="button" onClick={() => openAuth('register')} className="btn-primary">
+                Get Started
               </button>
-            </div>
+            </>
           )}
         </div>
       </div>
     </header>
   );
-};
+}

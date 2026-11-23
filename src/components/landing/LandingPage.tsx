@@ -1,74 +1,28 @@
 import React, { useState } from 'react';
-import { useApp } from '../../context/AppContext';
-import { Navbar } from '../common/Navbar';
+import { LANDING_SECTIONS } from '../../routes/paths';
+import { useOnboarding } from '../../hooks/useOnboarding';
+import { PricingSection } from '../../features/pricing/PricingSection';
+import { FaqSection } from '../../features/faq/FaqSection';
 import {
   Server,
   Rocket,
   FolderGit2,
-  Bell,
   Cpu,
   Database,
   ArrowRight,
-  CheckCircle2,
-  Terminal,
-  ShieldCheck,
   Send,
-  Zap,
-  Globe,
-  ChevronDown,
-  ChevronUp,
-  Layers,
-  Code2,
 } from 'lucide-react';
 
 export const LandingPage: React.FC = () => {
-  const { setActiveView, setAuthModalOpen, setAuthModalMode, isLoggedIn } = useApp();
-
+  const { startOnboarding } = useOnboarding();
   const [activeTech, setActiveTech] = useState<'next' | 'react' | 'node' | 'python' | 'static'>('next');
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const handleGetStarted = () => {
-    if (isLoggedIn) {
-      setActiveView('dashboard');
-    } else {
-      setAuthModalMode('register');
-      setAuthModalOpen(true);
-    }
+  const scrollToPricing = () => {
+    document.getElementById(LANDING_SECTIONS.pricing)?.scrollIntoView({ behavior: 'smooth' });
   };
-
-  const handleViewPricing = () => {
-    const el = document.getElementById('pricing');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const faqs = [
-    {
-      q: 'Що таке ServerWatch і чим він відрізняється від звичайних панелей?',
-      a: 'ServerWatch — це сучасна DevOps SaaS-платформа, орієнтована на Vibe coders, розробників та фрилансерів. На відміну від громіздких cPanel чи складних Kubernetes, ServerWatch поєднує моніторинг інфраструктури (CPU, RAM, Uptime) та автоматичний деплой з GitHub за кілька кліків із нульовим часом простою.',
-    },
-    {
-      q: 'Як працює 30-денний безкоштовний період Free Monitoring?',
-      a: 'Ви можете підключити необмежену кількість власних серверів за допомогою однієї SSH-команди, налаштувати Telegram-сповіщення та стежити за системними графіками. Після закінчення 30 днів або для активації автодеплою з GitHub ви можете перейти на тариф Developer за $20/міс.',
-    },
-    {
-      q: 'Як оплачується оренда серверів (VPS)?',
-      a: 'Оренда VPS через наш маркетплейс DigitalOcean оплачується окремо від підписки на платформу згідно з обраною конфігурацією заліза (від $4/міс за базовий сервер до потужних рішень). Всі придбані сервери автоматично додаються у ваш кабінет із встановленим агентом.',
-    },
-    {
-      q: 'Які технології та фреймворки підтримуються для деплою?',
-      a: 'Ми підтримуємо Next.js (App Router та Pages), React / Vite, Node.js / Express, Python / Django, а також класичний Static HTML / CSS / JavaScript. Система автоматично аналізує репозиторій та підбирає оптимальну конфігурацію збірки.',
-    },
-    {
-      q: 'Як працюють сповіщення через Telegram?',
-      a: 'Ви прив\'язуєте свій Telegram-акаунт до нашого офіційного бота @ServerWatchBot. Бот сповістить вас, якщо навантаження CPU перевищить 85%, закінчиться місце на диску, сервер перейде в офлайн або в разі успішного/невдалого деплою коду.',
-    },
-  ];
 
   return (
-    <div className="min-h-screen bg-[#080a09] text-[#f4f6f5] flex flex-col selection:bg-[#20b76a] selection:text-black">
-      {/* Top Navigation */}
-      <Navbar />
-
+    <div className="flex flex-col">
       {/* 1. HERO SECTION */}
       <section className="relative pt-16 pb-20 md:pt-24 md:pb-28 px-6 overflow-hidden">
         {/* Glow ambient background subtle */}
@@ -96,14 +50,14 @@ export const LandingPage: React.FC = () => {
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
             <button
-              onClick={handleGetStarted}
+              onClick={startOnboarding}
               className="w-full sm:w-auto px-6 py-3 text-sm font-semibold text-black bg-[#20b76a] hover:bg-[#1ca15d] rounded-xl transition-all cursor-pointer shadow-lg hover:shadow-[#20b76a]/20 flex items-center justify-center gap-2"
             >
               <span>Почати безкоштовно (Get Started)</span>
               <ArrowRight className="w-4 h-4" />
             </button>
             <button
-              onClick={handleViewPricing}
+              onClick={scrollToPricing}
               className="w-full sm:w-auto px-6 py-3 text-sm font-medium text-white bg-[#151b17] hover:bg-[#1b231e] border border-[#232f27] rounded-xl transition-colors cursor-pointer"
             >
               Переглянути тарифи (View Pricing)
@@ -171,7 +125,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* 2. FEATURES SECTION */}
-      <section id="features" className="py-20 border-t border-[#232f27] px-6">
+      <section id={LANDING_SECTIONS.features} className="scroll-mt-20 py-20 border-t border-[#232f27] px-6">
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="text-center space-y-3">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#20b76a] font-mono">
@@ -256,7 +210,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* 3. SUPPORTED TECHNOLOGIES */}
-      <section id="technologies" className="py-20 border-t border-[#232f27] px-6 bg-[#0a0e0b]">
+      <section id={LANDING_SECTIONS.technologies} className="scroll-mt-20 py-20 border-t border-[#232f27] px-6 bg-[#0a0e0b]">
         <div className="max-w-6xl mx-auto space-y-10">
           <div className="text-center space-y-3">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#20b76a] font-mono">
@@ -349,7 +303,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* 4. HOW IT WORKS */}
-      <section id="workflow" className="py-20 border-t border-[#232f27] px-6">
+      <section id={LANDING_SECTIONS.workflow} className="scroll-mt-20 py-20 border-t border-[#232f27] px-6">
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="text-center space-y-3">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#20b76a] font-mono">
@@ -399,208 +353,8 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. PRICING SECTION */}
-      <section id="pricing" className="py-20 border-t border-[#232f27] px-6 bg-[#0a0e0b]">
-        <div className="max-w-5xl mx-auto space-y-12">
-          <div className="text-center space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#20b76a] font-mono">
-              Transparent Pricing
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Прозорі тарифи без прихованих платежів
-            </h2>
-            <p className="text-sm text-[#9eada4] max-w-xl mx-auto">
-              Почніть безкоштовно протягом 30 днів або розблокуйте автоматичні деплої з Developer тарифом
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Free Plan */}
-            <div className="bg-[#151b17] border border-[#232f27] rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
-              <div>
-                <span className="text-xs font-mono uppercase text-[#9eada4]">Тріальний період</span>
-                <h3 className="text-xl font-bold text-white mt-1">Free Monitoring</h3>
-                <div className="text-3xl font-bold font-mono text-white mt-2">
-                  $0 <span className="text-xs text-[#63736a] font-normal">/ перші 30 днів</span>
-                </div>
-                <p className="text-xs text-[#9eada4] mt-3">
-                  Для ознайомлення та базового контролю власних серверів.
-                </p>
-
-                <ul className="mt-6 space-y-3 text-xs text-white">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#20b76a] shrink-0" />
-                    <span>Моніторинг власних серверів</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#20b76a] shrink-0" />
-                    <span>Системні метрики (CPU, RAM, Disk)</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#20b76a] shrink-0" />
-                    <span>Telegram Notifications бот</span>
-                  </li>
-                  <li className="flex items-center gap-2 text-[#63736a]">
-                    <span className="w-4 text-center">✕</span>
-                    <span>Без автоматичного деплою</span>
-                  </li>
-                </ul>
-              </div>
-
-              <button
-                onClick={handleGetStarted}
-                className="w-full py-2.5 text-xs font-semibold text-white bg-[#1b231e] hover:bg-[#232f27] border border-[#232f27] rounded-xl transition-colors cursor-pointer"
-              >
-                Почати Free 30 днів
-              </button>
-            </div>
-
-            {/* Developer Plan */}
-            <div className="bg-[#151b17] border-2 border-[#20b76a] rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6 relative shadow-xl">
-              <span className="absolute -top-3 right-6 text-[10px] font-mono uppercase font-bold text-black bg-[#20b76a] px-3 py-0.5 rounded-full">
-                Developer Plan
-              </span>
-
-              <div>
-                <span className="text-xs font-mono uppercase text-[#20b76a] font-semibold">
-                  Для розробників та Vibe Coders
-                </span>
-                <h3 className="text-xl font-bold text-white mt-1">Developer</h3>
-                <div className="text-3xl font-bold font-mono text-white mt-2">
-                  $20 <span className="text-xs text-[#63736a] font-normal">/ місяць (LiqPay)</span>
-                </div>
-                <p className="text-xs text-[#9eada4] mt-3">
-                  Повноцінний автоматизований деплой та управління проєктами.
-                </p>
-
-                <ul className="mt-6 space-y-3 text-xs text-white">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#20b76a] shrink-0" />
-                    <span>Усі можливості моніторингу серверів</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#20b76a] shrink-0" />
-                    <span>Автоматичний деплой з GitHub за коммітом</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#20b76a] shrink-0" />
-                    <span>Управління проєктами та публічними доменами</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#20b76a] shrink-0" />
-                    <span>Історія деплоїв, повні build і runtime логи</span>
-                  </li>
-                </ul>
-              </div>
-
-              <button
-                onClick={handleGetStarted}
-                className="w-full py-2.5 text-xs font-semibold text-black bg-[#20b76a] hover:bg-[#1ca15d] rounded-xl transition-colors cursor-pointer shadow-lg"
-              >
-                Активувати Developer Plan
-              </button>
-            </div>
-          </div>
-
-          <div className="p-4 bg-[#080a09] border border-[#232f27] rounded-xl text-center text-xs text-[#9eada4]">
-            * Важливо: Оренда хмарних VPS оплачується окремо відповідно до тарифів постачальника інфраструктури (DigitalOcean).
-          </div>
-        </div>
-      </section>
-
-      {/* 6. FAQ SECTION */}
-      <section id="faq" className="py-20 border-t border-[#232f27] px-6">
-        <div className="max-w-3xl mx-auto space-y-8">
-          <div className="text-center space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#20b76a] font-mono">
-              FAQ
-            </span>
-            <h2 className="text-3xl font-bold text-white tracking-tight">
-              Поширені запитання
-            </h2>
-          </div>
-
-          <div className="space-y-3">
-            {faqs.map((faq, idx) => (
-              <div
-                key={idx}
-                className="bg-[#151b17] border border-[#232f27] rounded-xl overflow-hidden transition-colors"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full p-4 sm:p-5 flex items-center justify-between gap-4 text-left font-semibold text-sm text-white focus:outline-none cursor-pointer"
-                >
-                  <span>{faq.q}</span>
-                  {openFaq === idx ? (
-                    <ChevronUp className="w-4 h-4 text-[#20b76a] shrink-0" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4 text-[#63736a] shrink-0" />
-                  )}
-                </button>
-                {openFaq === idx && (
-                  <div className="px-5 pb-5 text-xs text-[#9eada4] leading-relaxed border-t border-[#232f27]/50 pt-3">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="mt-auto border-t border-[#232f27] py-12 px-6 bg-[#080a09]">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-[#63736a]">
-          <div className="flex items-center gap-3">
-            <div className="w-6 h-6 rounded bg-[#151b17] border border-[#232f27] flex items-center justify-center text-[#20b76a]">
-              <Server className="w-3.5 h-3.5" />
-            </div>
-            <span className="text-white font-bold tracking-tight">ServerWatch</span>
-            <span>·</span>
-            <span>© 2026 ServerWatch Inc. Всі права захищено.</span>
-          </div>
-
-          <div className="flex items-center gap-6">
-            <button
-              onClick={() => {
-                const el = document.getElementById('features');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="hover:text-white transition-colors cursor-pointer"
-            >
-              Documentation
-            </button>
-            <button
-              onClick={() => {
-                const el = document.getElementById('faq');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="hover:text-white transition-colors cursor-pointer"
-            >
-              Privacy Policy
-            </button>
-            <button
-              onClick={() => {
-                const el = document.getElementById('pricing');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="hover:text-white transition-colors cursor-pointer"
-            >
-              Terms of Service
-            </button>
-            <a
-              href="https://t.me/ServerWatchBot"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-[#29a9eb] transition-colors flex items-center gap-1 text-[#9eada4]"
-            >
-              <Send className="w-3 h-3 text-[#29a9eb]" />
-              <span>Telegram Bot</span>
-            </a>
-          </div>
-        </div>
-      </footer>
+      <PricingSection />
+      <FaqSection />
     </div>
   );
 };

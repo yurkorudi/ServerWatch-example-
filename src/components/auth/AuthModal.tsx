@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { useOnboarding } from '../../hooks/useOnboarding';
 import { Modal } from '../common/Modal';
 import {
   Send,
@@ -23,9 +24,9 @@ export const AuthModal: React.FC = () => {
     user,
     setUser,
     setIsLoggedIn,
-    setActiveView,
     verifyAndEnableTOTP,
   } = useApp();
+  const { goToDashboard } = useOnboarding();
 
   // Form states
   const [email, setEmail] = useState('');
@@ -50,7 +51,7 @@ export const AuthModal: React.FC = () => {
       }));
       setIsLoggedIn(true);
       setAuthModalOpen(false);
-      setActiveView('dashboard');
+      goToDashboard();
     }, 800);
   };
 
@@ -65,7 +66,7 @@ export const AuthModal: React.FC = () => {
       }));
       setIsLoggedIn(true);
       setAuthModalOpen(false);
-      setActiveView('dashboard');
+      goToDashboard();
     }, 1000);
   };
 
@@ -75,7 +76,7 @@ export const AuthModal: React.FC = () => {
       setLoading(false);
       setIsLoggedIn(true);
       setAuthModalOpen(false);
-      setActiveView('dashboard');
+      goToDashboard();
     }, 900);
   };
 
