@@ -22,6 +22,7 @@ export const LANDING_SECTIONS = {
   technologies: 'technologies',
   workflow: 'workflow',
   pricing: 'pricing',
+  team: 'team',
   faq: 'faq',
 } as const;
 

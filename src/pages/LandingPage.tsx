@@ -4,6 +4,7 @@ import { TechnologiesSection } from '../features/landing/TechnologiesSection';
 import { WorkflowSection } from '../features/landing/WorkflowSection';
 import { PricingSection } from '../features/pricing/PricingSection';
 import { FaqSection } from '../features/faq/FaqSection';
+import { TeamSection } from '../features/landing/TeamSection';
 
 export function LandingPage() {
   return (
@@ -14,6 +15,7 @@ export function LandingPage() {
       <WorkflowSection />
       <PricingSection />
       <FaqSection />
+      <TeamSection />
     </div>
   );
 }

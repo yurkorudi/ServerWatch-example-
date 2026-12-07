@@ -75,6 +75,7 @@ export const uk: Messages = {
     workflow: 'Як це працює',
     pricing: 'Тарифи',
     faq: 'FAQ',
+    team: 'Команда',
     docs: 'Документація',
     dashboard: 'Перейти в дашборд',
     language: 'Мова',
@@ -85,7 +86,7 @@ export const uk: Messages = {
     docs: 'Документація',
     privacy: 'Політика конфіденційності',
     terms: 'Публічна оферта',
-    telegramBot: 'Telegram-бот',
+    followUs: 'Ми в соцмережах',
   },
 
   hero: {
@@ -199,6 +200,12 @@ export const uk: Messages = {
       hours: (n: number) => `${n} год`,
       days: (n: number) => `${n} ${plural('uk', n, { one: 'день', few: 'дні', many: 'днів', other: 'дня' })}`,
     },
+  },
+
+  team: {
+    eyebrow: 'Команда',
+    title: `Хто створює ${BRAND.name}`,
+    description: 'Невелика команда, яка робить інструмент, якого нам самим бракувало для власних серверів.',
   },
 
   faq: {
@@ -383,5 +390,9 @@ export const uk: Messages = {
     title: 'Сторінку не знайдено',
     text: 'Можливо, посилання застаріло або містить помилку.',
     home: 'На головну',
+    docs: 'Документація',
+    pricing: 'Тарифи',
+    terminalError: (path: string) => `cd: ${path}: Немає такого файлу або каталогу`,
+    suggest: 'Спробуйте одну з цих сторінок:',
   },
 };

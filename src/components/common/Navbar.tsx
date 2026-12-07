@@ -18,6 +18,7 @@ const NAV_ITEMS: readonly NavItem[] = [
   { labelKey: 'workflow', section: LANDING_SECTIONS.workflow },
   { labelKey: 'pricing', section: LANDING_SECTIONS.pricing },
   { labelKey: 'faq', section: LANDING_SECTIONS.faq },
+  { labelKey: 'team', section: LANDING_SECTIONS.team },
 ];
 
 function AccountActions() {

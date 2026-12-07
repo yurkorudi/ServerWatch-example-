@@ -77,6 +77,7 @@ export const en = {
     workflow: 'How It Works',
     pricing: 'Pricing',
     faq: 'FAQ',
+    team: 'Team',
     docs: 'Docs',
     dashboard: 'Go to Dashboard',
     language: 'Language',
@@ -87,7 +88,7 @@ export const en = {
     docs: 'Documentation',
     privacy: 'Privacy Policy',
     terms: 'Terms of Service',
-    telegramBot: 'Telegram Bot',
+    followUs: 'Follow us',
   },
 
   hero: {
@@ -201,6 +202,12 @@ export const en = {
       hours: (n: number) => `${n} h`,
       days: (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`,
     },
+  },
+
+  team: {
+    eyebrow: 'Team',
+    title: `The people behind ${BRAND.name}`,
+    description: 'A small team building the tool we wanted for our own servers.',
   },
 
   faq: {
@@ -383,6 +390,10 @@ export const en = {
     title: 'Page not found',
     text: 'The link may be outdated or contain a typo.',
     home: 'Back to home',
+    docs: 'Documentation',
+    pricing: 'Pricing',
+    terminalError: (path: string) => `cd: ${path}: No such file or directory`,
+    suggest: 'Try one of these instead:',
   },
 };
 
