@@ -104,32 +104,53 @@ export const en = {
 
   features: {
     eyebrow: 'Core Capabilities',
-    title: 'Everything you need to stay in control of your infrastructure',
-    description: `${BRAND.name} saves you from configuring Nginx, SSL certificates and systemd or writing complex CI/CD pipelines.`,
+    title: 'Everything you need to keep your infrastructure in check',
+    description: `${BRAND.name} watches your servers, brings them back when they fall and ships your code from GitHub — no Nginx, systemd or CI/CD pipelines to configure.`,
     items: {
       monitoring: {
-        title: 'Server Monitoring',
-        text: 'CPU, RAM, disk and network load with charts for the last hour, 24 hours and 7 days.',
+        title: 'Real-time monitoring',
+        text: 'CPU, RAM, disk and network traffic for every server, with charts for the last hour, 24 hours and 7 days.',
+        points: ['Online / warning / offline status', 'Search by IP and region'],
+      },
+      autoRecovery: {
+        title: 'Auto-recovery',
+        text: `When a server or service goes down, ${BRAND.name} brings it back by itself and tells you what happened.`,
+        points: ['Restarts fallen services', 'Every save is counted in your account'],
+      },
+      agent: {
+        title: 'One-command setup',
+        text: 'The Add Server wizard gives you a single SSH command with a personal token that installs the lightweight agent.',
+        points: ['Connection check right away', 'No inbound ports opened'],
       },
       deploy: {
-        title: 'Automated Deployment',
-        text: 'A reliable 6-step pipeline: code analysis, isolated environment, dependencies, build, start and an instant public URL.',
+        title: 'Deploy from GitHub',
+        text: 'Pick a repository and branch — the stack is detected automatically and the project goes live at a public *.sw.app address.',
+        points: ['Next.js, Vite, Express, Django, static', '6-step pipeline, auto-deploy on push'],
       },
-      github: {
-        title: 'GitHub Integration',
-        text: 'Sign in with GitHub OAuth, automatic repository analysis and a new deploy on every push to the chosen branch.',
+      projects: {
+        title: 'Project control',
+        text: 'Environment variables with encrypted, masked secrets, build and runtime logs with live search, and one-click actions.',
+        points: ['Deploy, redeploy, restart, stop', 'Clear warnings for unsupported repos'],
       },
-      vps: {
-        title: 'VPS Management',
-        text: 'Buy a DigitalOcean server in one click right in the marketplace, with the agent and Ubuntu 24.04 preinstalled.',
+      history: {
+        title: 'Deployment history',
+        text: 'A single log of every build across projects: status, duration, trigger and the full output.',
+        points: ['Filter by Success / In progress / Failed', 'Full build logs'],
       },
       alerts: {
-        title: 'Real-time Telegram Alerts',
-        text: 'Load spikes and server outages reach your Telegram within seconds through the official bot.',
+        title: 'Telegram alerts',
+        text: `${BRAND.telegramBotHandle} reports outages, load spikes and deploy results within seconds. All alerts are also kept in the notification center.`,
+        points: ['Server, deploy, security, billing', 'Link the bot with a 4-digit PIN'],
       },
-      analytics: {
-        title: 'Infrastructure Analytics',
-        text: 'Load history, build and runtime logs, and one place to manage environment variables.',
+      vps: {
+        title: 'VPS marketplace',
+        text: 'Rent a DigitalOcean server without leaving the site: it comes with Ubuntu 24.04 and the agent, and appears in My Servers.',
+        points: ['Standard, CPU- and Memory-optimized', 'FRA1, AMS3, LON1, WAW1, NYC1, SGP1'],
+      },
+      security: {
+        title: 'Security & access',
+        text: 'Sign in with email, Telegram or Google, protect the account with TOTP two-factor auth and use API tokens for your CI/CD.',
+        points: ['Google Authenticator 2FA', 'API tokens for integrations'],
       },
     },
   },
