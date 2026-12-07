@@ -121,8 +121,18 @@ export const docsUk: ContentDocument = {
       blocks: [
         {
           kind: 'paragraph',
-          text: `Settings → Telegram → Connect. Відкрийте ${BRAND.telegramBotHandle} і натисніть Start — акаунт прив’яжеться автоматично.`,
+          text: `Telegram прив’язується одразу після реєстрації (крок можна пропустити й зробити пізніше з кабінету):`,
         },
+        {
+          kind: 'list',
+          ordered: true,
+          items: [
+            `Відкрийте ${BRAND.telegramBotHandle} і натисніть Start — інакше бот не зможе вам написати.`,
+            'На сайті введіть свій нікнейм у Telegram (без «@»).',
+            'Бот надішле 4-значний PIN. Введіть його на сайті — PIN дійсний 10 хвилин, 5 спроб.',
+          ],
+        },
+        { kind: 'paragraph', text: 'Після цього можна також входити кнопкою «Увійти через Telegram». Бот повідомить, коли:' },
         {
           kind: 'list',
           items: [

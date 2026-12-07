@@ -121,8 +121,18 @@ export const docsEn: ContentDocument = {
       blocks: [
         {
           kind: 'paragraph',
-          text: `Settings → Telegram → Connect. Open ${BRAND.telegramBotHandle} and press Start — the account is linked automatically.`,
+          text: `Telegram is linked right after registration (you can skip it and do it later from your account):`,
         },
+        {
+          kind: 'list',
+          ordered: true,
+          items: [
+            `Open ${BRAND.telegramBotHandle} and press Start — otherwise the bot can’t message you.`,
+            'On the site, enter your Telegram username (without “@”).',
+            'The bot sends you a 4-digit PIN. Type it on the site — the PIN is valid for 10 minutes, 5 attempts.',
+          ],
+        },
+        { kind: 'paragraph', text: 'After that you can also sign in with the “Log in with Telegram” button. The bot will alert you when:' },
         {
           kind: 'list',
           items: [
