@@ -1,5 +1,5 @@
 {
-  "name": "ServerWatch — Server Management Platform",
+  "name": "SerVision — Server Management Platform",
   "description": "DevOps SaaS platform for server monitoring, infrastructure management, and automated deployments from GitHub.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

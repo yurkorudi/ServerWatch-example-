@@ -134,7 +134,7 @@ export const LandingPage: React.FC = () => {
               Все необхідне для контролю інфраструктури
             </h2>
             <p className="text-sm text-[#9eada4] max-w-xl mx-auto">
-              ServerWatch позбавляє потреби налаштовувати Nginx, SSL сертифікати, systemd та писати складні CI/CD пайплайни.
+              SerVision позбавляє потреби налаштовувати Nginx, SSL сертифікати, systemd та писати складні CI/CD пайплайни.
             </p>
           </div>
 
@@ -219,7 +219,7 @@ export const LandingPage: React.FC = () => {
               Підтримувані технології
             </h2>
             <p className="text-sm text-[#9eada4] max-w-xl mx-auto">
-              ServerWatch розпізнає стек вашого репозиторію та самостійно налаштовує процес збірки
+              SerVision розпізнає стек вашого репозиторію та самостійно налаштовує процес збірки
             </p>
           </div>
 
@@ -309,7 +309,7 @@ export const LandingPage: React.FC = () => {
               Simple 4-Step Workflow
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Як працює ServerWatch
+              Як працює SerVision
             </h2>
             <p className="text-sm text-[#9eada4] max-w-xl mx-auto">
               Від першого підключення сервера до робочого онлайн-проєкту всього за кілька хвилин
@@ -345,7 +345,7 @@ export const LandingPage: React.FC = () => {
               <span className="text-2xl font-mono font-bold text-[#20b76a]">04</span>
               <h3 className="text-sm font-bold text-white">Deploy your project</h3>
               <p className="text-xs text-[#9eada4]">
-                ServerWatch збирає проєкт, налаштовує безпеку та надає публічний live URL.
+                SerVision збирає проєкт, налаштовує безпеку та надає публічний live URL.
               </p>
             </div>
           </div>

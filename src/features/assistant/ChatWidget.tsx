@@ -94,7 +94,7 @@ export function ChatWidget() {
   return (
     <section
       role="dialog"
-      aria-label="Асистент ServerWatch"
+      aria-label="Асистент SerVision"
       className="fixed bottom-5 right-5 z-50 flex h-[min(560px,calc(100vh-2.5rem))] w-[min(380px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-line bg-canvas shadow-2xl"
     >
       <header className="flex items-center justify-between gap-3 border-b border-line bg-surface px-4 py-3">
@@ -103,7 +103,7 @@ export function ChatWidget() {
             <Bot className="w-4 h-4" />
           </span>
           <div>
-            <h2 className="text-sm font-semibold text-ink">Асистент ServerWatch</h2>
+            <h2 className="text-sm font-semibold text-ink">Асистент SerVision</h2>
             <p className="text-[11px] text-dim">Відповідає за документацією</p>
           </div>
         </div>

@@ -2,7 +2,7 @@ import type { ContentDocument } from './content.types';
 
 export const DOCS: ContentDocument = {
   eyebrow: 'Documentation',
-  title: 'Документація ServerWatch',
+  title: 'Документація SerVision',
   intro:
     'Короткий посібник: як підключити сервер, задеплоїти проєкт з GitHub і налаштувати сповіщення. Усі кроки виконуються з кабінету без ручного налаштування DevOps.',
   updatedAt: '23 листопада 2026',
@@ -29,7 +29,7 @@ export const DOCS: ContentDocument = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Моніторинг працює через легкий агент ServerWatch. Він надсилає метрики CPU, RAM, диска та мережі по HTTPS і не відкриває вхідних портів.',
+          text: 'Моніторинг працює через легкий агент SerVision. Він надсилає метрики CPU, RAM, диска та мережі по HTTPS і не відкриває вхідних портів.',
         },
         {
           kind: 'list',

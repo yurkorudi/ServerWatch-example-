@@ -9,7 +9,7 @@ const TYPING_DELAY_MS = 400;
 const WELCOME_MESSAGE: ChatMessage = {
   id: 0,
   author: 'assistant',
-  text: 'Привіт! Я відповім на питання про ServerWatch: тарифи, деплой, сервери, сповіщення. Оберіть питання нижче або напишіть своє.',
+  text: 'Привіт! Я відповім на питання про SerVision: тарифи, деплой, сервери, сповіщення. Оберіть питання нижче або напишіть своє.',
 };
 
 const ERROR_REPLY: AssistantReply = {

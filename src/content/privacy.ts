@@ -8,7 +8,7 @@ export const PRIVACY: ContentDocument = {
   eyebrow: 'Privacy Policy',
   title: 'Політика конфіденційності',
   intro:
-    'Пояснюємо, які дані збирає ServerWatch, навіщо вони потрібні та як ви можете ними керувати.',
+    'Пояснюємо, які дані збирає SerVision, навіщо вони потрібні та як ви можете ними керувати.',
   updatedAt: '23 листопада 2026',
   sections: [
     {

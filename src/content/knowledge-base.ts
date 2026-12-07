@@ -27,9 +27,9 @@ export interface KnowledgeEntry {
 export const KNOWLEDGE_BASE: readonly KnowledgeEntry[] = [
   {
     id: 'what-is',
-    question: 'Що таке ServerWatch і чим він відрізняється від звичайних панелей?',
+    question: 'Що таке SerVision і чим він відрізняється від звичайних панелей?',
     answer:
-      'ServerWatch — DevOps SaaS-платформа для розробників, фрилансерів і Vibe coders. На відміну від громіздких cPanel чи складного Kubernetes, вона поєднує моніторинг інфраструктури (CPU, RAM, Uptime) та автоматичний деплой з GitHub за кілька кліків.',
+      'SerVision — DevOps SaaS-платформа для розробників, фрилансерів і Vibe coders. На відміну від громіздких cPanel чи складного Kubernetes, вона поєднує моніторинг інфраструктури (CPU, RAM, Uptime) та автоматичний деплой з GitHub за кілька кліків.',
     keywords: ['serverwatch', 'що таке', 'платформ', 'панел', 'cpanel', 'відрізня', 'навіщо'],
     showInFaq: true,
   },

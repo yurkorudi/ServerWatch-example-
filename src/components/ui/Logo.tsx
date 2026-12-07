@@ -1,4 +1,5 @@
 import { Server } from 'lucide-react';
+import { BRAND } from '../../config/brand';
 
 interface LogoProps {
   readonly size?: 'sm' | 'md';
@@ -15,7 +16,7 @@ export function Logo({ size = 'md' }: LogoProps) {
         <Server className={isSmall ? 'w-3.5 h-3.5' : 'w-4 h-4'} />
       </span>
       <span className={`${isSmall ? 'text-sm' : 'text-lg'} font-bold tracking-tight text-ink whitespace-nowrap`}>
-        ServerWatch
+        {BRAND.name}
       </span>
     </span>
   );

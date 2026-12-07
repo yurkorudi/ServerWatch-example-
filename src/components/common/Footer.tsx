@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Send } from 'lucide-react';
 import { EXTERNAL_LINKS, PATHS, type AppPath } from '../../routes/paths';
 import { Logo } from '../ui/Logo';
+import { BRAND } from '../../config/brand';
 
 interface FooterLink {
   readonly label: string;
@@ -23,7 +24,7 @@ export function Footer() {
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Logo size="sm" />
           <span aria-hidden>·</span>
-          <span>© {CURRENT_YEAR} ServerWatch. Всі права захищено.</span>
+          <span>© {CURRENT_YEAR} {BRAND.name}. Всі права захищено.</span>
         </div>
 
         <nav className="flex flex-wrap items-center justify-center gap-6">

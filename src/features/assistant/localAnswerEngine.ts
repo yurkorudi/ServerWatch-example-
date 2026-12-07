@@ -9,7 +9,7 @@ const MIN_SCORE = 1;
 const GREETING_STEMS = ['привіт', 'вітаю', 'добр', 'hello', 'hi', 'hey'] as const;
 
 const GREETING_REPLY: AssistantReply = {
-  text: 'Привіт! Я асистент ServerWatch. Запитайте про тарифи, деплой з GitHub, підключення сервера чи сповіщення в Telegram.',
+  text: 'Привіт! Я асистент SerVision. Запитайте про тарифи, деплой з GitHub, підключення сервера чи сповіщення в Telegram.',
 };
 
 const FALLBACK_REPLY: AssistantReply = {

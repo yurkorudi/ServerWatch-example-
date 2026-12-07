@@ -1,4 +1,4 @@
-# ServerWatch — Server Management & Automated Deployment Platform
+# SerVision — Server Management & Automated Deployment Platform
 
 > **Manage your servers. Deploy your projects. Stay in control.**
 
@@ -37,7 +37,7 @@
 ### 4. My Servers (Керування серверами)
 - Список серверів у режимах **Сітка (Grid)** та **Таблиця (Table)**.
 - Фільтрація за статусом (`online`, `warning`, `offline`) та пошук за IP/регіоном.
-- **Add Server Wizard**: Генерація SSH-команди для встановлення легкого ServerWatch Agent із токеном та симуляція пінг-підтвердження.
+- **Add Server Wizard**: Генерація SSH-команди для встановлення легкого SerVision Agent із токеном та симуляція пінг-підтвердження.
 - **Server Details Modal**: Розширені графіки навантаження, інформація про диски, ОС та дії: **Restart Server** і **Remove Server**.
 
 ### 5. GitHub Integration & Автоматичний деплой
