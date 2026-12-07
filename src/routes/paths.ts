@@ -4,6 +4,11 @@
  */
 export const PATHS = {
   home: '/',
+  login: '/login',
+  register: '/register',
+  resetPassword: '/reset-password',
+  linkTelegram: '/link-telegram',
+  account: '/account',
   docs: '/docs',
   terms: '/terms',
   privacy: '/privacy',
@@ -26,4 +31,6 @@ export const EXTERNAL_LINKS = {
   /** The dashboard lives on the product server, not in this site. Override via VITE_DASHBOARD_URL. */
   dashboard: import.meta.env?.VITE_DASHBOARD_URL || 'https://92.5.162.96/',
   telegramBot: 'https://t.me/ServerWatchBot',
+  /** "Buy us a coffee" link (Monobank jar, Buy Me a Coffee…). Empty = button is shown disabled. */
+  donate: import.meta.env?.VITE_DONATE_URL || '',
 } as const;

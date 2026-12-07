@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { EXTERNAL_LINKS, LANDING_SECTIONS, PATHS } from '../../routes/paths';
+import { LANDING_SECTIONS, PATHS } from '../../routes/paths';
+import { useGetStartedPath } from '../auth/useGetStartedPath';
 import { useI18n } from '../../i18n/I18nProvider';
 import { MatrixRain } from '../../components/effects/MatrixRain';
 import { ConsolePreview } from './ConsolePreview';
@@ -8,6 +9,7 @@ import { ConsolePreview } from './ConsolePreview';
 export function HeroSection() {
   const { m } = useI18n();
   const t = m.hero;
+  const getStartedPath = useGetStartedPath();
 
   return (
     <section className="relative overflow-hidden px-6 pt-16 pb-20 md:pt-24 md:pb-28">
@@ -28,13 +30,13 @@ export function HeroSection() {
         <p className="mx-auto max-w-2xl text-base leading-relaxed text-balance text-muted sm:text-lg">{t.subtitle}</p>
 
         <div className="flex flex-col items-center justify-center gap-3 pt-4 sm:flex-row">
-          <a
-            href={EXTERNAL_LINKS.dashboard}
+          <Link
+            to={getStartedPath}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-black shadow-lg transition-all hover:bg-accent-hover hover:shadow-accent/20 sm:w-auto"
           >
             <span>{t.primaryCta}</span>
             <ArrowRight className="w-4 h-4" />
-          </a>
+          </Link>
           <Link
             to={{ pathname: PATHS.home, hash: LANDING_SECTIONS.pricing }}
             className="w-full rounded-xl border border-line bg-surface px-6 py-3 text-sm font-medium text-ink transition-colors hover:bg-surface-raised sm:w-auto"

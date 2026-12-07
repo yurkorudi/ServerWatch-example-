@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { LANDING_SECTIONS } from '../../routes/paths';
-import { openDashboard } from '../../lib/navigation';
+import { useNavigate } from 'react-router-dom';
+import { useGetStartedPath } from '../auth/useGetStartedPath';
 import { SectionHeading } from '../../components/ui/SectionHeading';
 import { useI18n } from '../../i18n/I18nProvider';
 import { PLANS } from './pricing.config';
@@ -12,6 +13,8 @@ import { ComparisonTable } from './ComparisonTable';
 
 export function PricingSection() {
   const { m } = useI18n();
+  const navigate = useNavigate();
+  const getStartedPath = useGetStartedPath();
   const [period, setPeriod] = useState<BillingPeriod>('monthly');
   const [isComparisonOpen, setIsComparisonOpen] = useState(false);
 
@@ -30,7 +33,7 @@ export function PricingSection() {
 
         <div className="grid grid-cols-1 gap-6 pt-2 sm:grid-cols-2 lg:grid-cols-4">
           {PLANS.map((plan) => (
-            <PlanCard key={plan.id} plan={plan} period={period} onSelect={openDashboard} />
+            <PlanCard key={plan.id} plan={plan} period={period} onSelect={() => navigate(getStartedPath)} />
           ))}
         </div>
 
