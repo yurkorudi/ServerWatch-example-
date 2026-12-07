@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { LANDING_SECTIONS } from '../../routes/paths';
-import { useOnboarding } from '../../hooks/useOnboarding';
+import { openDashboard } from '../../lib/navigation';
 import { SectionHeading } from '../../components/ui/SectionHeading';
 import { PLANS, PRICING_FOOTNOTE } from './pricing.config';
 import type { BillingPeriod } from './pricing.types';
@@ -10,7 +10,6 @@ import { PlanCard } from './PlanCard';
 import { ComparisonTable } from './ComparisonTable';
 
 export function PricingSection() {
-  const { startOnboarding } = useOnboarding();
   const [period, setPeriod] = useState<BillingPeriod>('monthly');
   const [isComparisonOpen, setIsComparisonOpen] = useState(false);
 
@@ -29,7 +28,7 @@ export function PricingSection() {
 
         <div className="grid grid-cols-1 gap-6 pt-2 sm:grid-cols-2 lg:grid-cols-4">
           {PLANS.map((plan) => (
-            <PlanCard key={plan.id} plan={plan} period={period} onSelect={startOnboarding} />
+            <PlanCard key={plan.id} plan={plan} period={period} onSelect={openDashboard} />
           ))}
         </div>
 

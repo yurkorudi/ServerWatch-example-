@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { LANDING_SECTIONS, PATHS, type LandingSection } from '../../routes/paths';
-import { useOnboarding } from '../../hooks/useOnboarding';
+import { EXTERNAL_LINKS, LANDING_SECTIONS, PATHS, type LandingSection } from '../../routes/paths';
 import { Logo } from '../ui/Logo';
 
 interface NavItem {
@@ -18,8 +17,6 @@ const NAV_ITEMS: readonly NavItem[] = [
 ];
 
 export function Navbar() {
-  const { isLoggedIn, goToDashboard, openAuth } = useOnboarding();
-
   return (
     <header className="sticky top-0 z-40 w-full bg-canvas/90 backdrop-blur-md border-b border-line">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-8 px-6 py-4">
@@ -42,23 +39,10 @@ export function Navbar() {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0">
-          {isLoggedIn ? (
-            <button type="button" onClick={goToDashboard} className="btn-primary">
-              <span>Go to Dashboard</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          ) : (
-            <>
-              <button type="button" onClick={() => openAuth('login')} className="btn-ghost">
-                Log In
-              </button>
-              <button type="button" onClick={() => openAuth('register')} className="btn-primary">
-                Get Started
-              </button>
-            </>
-          )}
-        </div>
+        <a href={EXTERNAL_LINKS.dashboard} className="btn-primary shrink-0">
+          <span>Go to Dashboard</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </a>
       </div>
     </header>
   );

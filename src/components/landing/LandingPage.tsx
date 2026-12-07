@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { LANDING_SECTIONS } from '../../routes/paths';
-import { useOnboarding } from '../../hooks/useOnboarding';
+import { openDashboard } from '../../lib/navigation';
 import { PricingSection } from '../../features/pricing/PricingSection';
 import { FaqSection } from '../../features/faq/FaqSection';
 import {
@@ -14,7 +14,6 @@ import {
 } from 'lucide-react';
 
 export const LandingPage: React.FC = () => {
-  const { startOnboarding } = useOnboarding();
   const [activeTech, setActiveTech] = useState<'next' | 'react' | 'node' | 'python' | 'static'>('next');
 
   const scrollToPricing = () => {
@@ -50,7 +49,7 @@ export const LandingPage: React.FC = () => {
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
             <button
-              onClick={startOnboarding}
+              onClick={openDashboard}
               className="w-full sm:w-auto px-6 py-3 text-sm font-semibold text-black bg-[#20b76a] hover:bg-[#1ca15d] rounded-xl transition-all cursor-pointer shadow-lg hover:shadow-[#20b76a]/20 flex items-center justify-center gap-2"
             >
               <span>Почати безкоштовно (Get Started)</span>

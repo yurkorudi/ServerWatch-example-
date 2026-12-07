@@ -4,7 +4,6 @@
  */
 export const PATHS = {
   home: '/',
-  dashboard: '/dashboard',
   docs: '/docs',
   terms: '/terms',
   privacy: '/privacy',
@@ -24,5 +23,7 @@ export const LANDING_SECTIONS = {
 export type LandingSection = (typeof LANDING_SECTIONS)[keyof typeof LANDING_SECTIONS];
 
 export const EXTERNAL_LINKS = {
+  /** The dashboard lives on the product server, not in this site. Override via VITE_DASHBOARD_URL. */
+  dashboard: import.meta.env.VITE_DASHBOARD_URL || 'https://92.5.162.96/',
   telegramBot: 'https://t.me/ServerWatchBot',
 } as const;

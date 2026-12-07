@@ -1,7 +1,6 @@
 import { Outlet } from 'react-router-dom';
 import { Navbar } from '../components/common/Navbar';
 import { Footer } from '../components/common/Footer';
-import { AuthModal } from '../components/auth/AuthModal';
 import { ChatWidget } from '../features/assistant/ChatWidget';
 import { useScrollOnNavigate } from '../hooks/useScrollOnNavigate';
 
@@ -18,7 +17,6 @@ export function PublicLayout() {
       </main>
 
       <Footer />
-      <AuthModal />
       <ChatWidget />
     </div>
   );
