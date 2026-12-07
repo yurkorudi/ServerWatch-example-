@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { EXTERNAL_LINKS, LANDING_SECTIONS, PATHS } from '../../routes/paths';
 import { useI18n } from '../../i18n/I18nProvider';
+import { MatrixRain } from '../../components/effects/MatrixRain';
 import { ConsolePreview } from './ConsolePreview';
 
 export function HeroSection() {
@@ -10,6 +11,8 @@ export function HeroSection() {
 
   return (
     <section className="relative overflow-hidden px-6 pt-16 pb-20 md:pt-24 md:pb-28">
+      {/* Background: matrix rain fading out towards the edges, plus a soft glow behind the title. */}
+      <MatrixRain className="absolute inset-0 h-full w-full opacity-[0.22] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
       <div className="pointer-events-none absolute top-1/4 left-1/2 h-[300px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/8 blur-[120px]" />
 
       <div className="relative z-10 mx-auto max-w-6xl space-y-6 text-center">
