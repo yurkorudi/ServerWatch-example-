@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Interim SerVision mark. Replace this file with the logo from the Telegram bot. -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0d120f" stroke="#20b76a" stroke-opacity=".45" stroke-width="2"/>
+  <path d="M10 32c5.5-9 13-14 22-14s16.5 5 22 14c-5.5 9-13 14-22 14s-16.5-5-22-14Z" stroke="#20b76a" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="8" fill="#20b76a"/>
+  <rect x="28" y="29" width="8" height="2" rx="1" fill="#0d120f"/>
+  <rect x="28" y="33" width="8" height="2" rx="1" fill="#0d120f"/>
+</svg>
