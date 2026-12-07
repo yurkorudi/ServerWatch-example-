@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import { PATHS } from './paths';
 import { PublicLayout } from '../layouts/PublicLayout';
-import { LandingPage } from '../components/landing/LandingPage';
+import { LandingPage } from '../pages/LandingPage';
 import { DocsPage } from '../pages/DocsPage';
 import { TermsPage } from '../pages/TermsPage';
 import { PrivacyPage } from '../pages/PrivacyPage';

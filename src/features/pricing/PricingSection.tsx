@@ -3,13 +3,15 @@ import { ChevronDown } from 'lucide-react';
 import { LANDING_SECTIONS } from '../../routes/paths';
 import { openDashboard } from '../../lib/navigation';
 import { SectionHeading } from '../../components/ui/SectionHeading';
-import { PLANS, PRICING_FOOTNOTE } from './pricing.config';
+import { useI18n } from '../../i18n/I18nProvider';
+import { PLANS } from './pricing.config';
 import type { BillingPeriod } from './pricing.types';
 import { BillingPeriodToggle } from './BillingPeriodToggle';
 import { PlanCard } from './PlanCard';
 import { ComparisonTable } from './ComparisonTable';
 
 export function PricingSection() {
+  const { m } = useI18n();
   const [period, setPeriod] = useState<BillingPeriod>('monthly');
   const [isComparisonOpen, setIsComparisonOpen] = useState(false);
 
@@ -17,9 +19,9 @@ export function PricingSection() {
     <section id={LANDING_SECTIONS.pricing} className="scroll-mt-20 border-t border-line bg-canvas-alt px-6 py-20">
       <div className="mx-auto max-w-6xl space-y-10">
         <SectionHeading
-          eyebrow="Transparent Pricing"
-          title="Тариф під будь-який масштаб"
-          description="Почніть безкоштовно на 30 днів і переходьте на платний план, коли потрібен автодеплой, домени чи команда."
+          eyebrow={m.pricing.eyebrow}
+          title={m.pricing.title}
+          description={m.pricing.description}
         />
 
         <div className="flex justify-center">
@@ -40,14 +42,14 @@ export function PricingSection() {
               onClick={() => setIsComparisonOpen((open) => !open)}
               className="inline-flex items-center gap-2 text-xs font-semibold text-muted hover:text-ink transition-colors"
             >
-              {isComparisonOpen ? 'Сховати порівняння' : 'Порівняти всі можливості'}
+              {isComparisonOpen ? m.pricing.compareHide : m.pricing.compareShow}
               <ChevronDown className={`w-4 h-4 transition-transform ${isComparisonOpen ? 'rotate-180' : ''}`} />
             </button>
           </div>
           {isComparisonOpen && <ComparisonTable />}
         </div>
 
-        <p className="rounded-xl border border-line bg-canvas p-4 text-center text-xs text-muted">{PRICING_FOOTNOTE}</p>
+        <p className="rounded-xl border border-line bg-canvas p-4 text-center text-xs text-muted">{m.pricing.footnote}</p>
       </div>
     </section>
   );

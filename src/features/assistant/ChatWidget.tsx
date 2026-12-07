@@ -1,19 +1,15 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Bot, MessageCircle, Send, X } from 'lucide-react';
-import { KNOWLEDGE_BASE } from '../../content/knowledge-base';
+import { KNOWLEDGE_COPY, type KnowledgeEntryId } from '../../content/knowledge-base';
+import { useI18n } from '../../i18n/I18nProvider';
 import type { ChatMessage } from './assistant.types';
 import { localAnswerEngine } from './localAnswerEngine';
 import { MAX_QUESTION_LENGTH, useAssistant } from './useAssistant';
 
-const SUGGESTED_ENTRY_IDS = ['plans', 'deploy', 'connect-server', 'telegram'] as const;
+const SUGGESTED_ENTRY_IDS: readonly KnowledgeEntryId[] = ['plans', 'deploy', 'connect-server', 'telegram'];
 
-const SUGGESTED_QUESTIONS: readonly string[] = SUGGESTED_ENTRY_IDS.flatMap((id) => {
-  const entry = KNOWLEDGE_BASE.find((item) => item.id === id);
-  return entry ? [entry.question] : [];
-});
-
-function MessageBubble({ message }: { readonly message: ChatMessage }) {
+function MessageBubble({ message }: { readonly message: Pick<ChatMessage, 'author' | 'text' | 'link'> }) {
   const isUser = message.author === 'user';
 
   return (
@@ -38,9 +34,9 @@ function MessageBubble({ message }: { readonly message: ChatMessage }) {
   );
 }
 
-function TypingIndicator() {
+function TypingIndicator({ label }: { readonly label: string }) {
   return (
-    <div className="flex justify-start" aria-label="Асистент друкує">
+    <div className="flex justify-start" aria-label={label}>
       <div className="flex gap-1 rounded-2xl rounded-bl-sm border border-line bg-surface-raised px-3.5 py-3">
         {[0, 150, 300].map((delay) => (
           <span key={delay} className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted" style={{ animationDelay: `${delay}ms` }} />
@@ -51,12 +47,16 @@ function TypingIndicator() {
 }
 
 export function ChatWidget() {
+  const { locale, m } = useI18n();
+  const t = m.assistant;
+
   const [isOpen, setIsOpen] = useState(false);
   const [draft, setDraft] = useState('');
-  const { messages, isTyping, ask } = useAssistant(localAnswerEngine);
+  const { messages, isTyping, ask } = useAssistant({ engine: localAnswerEngine, locale, errorText: t.error });
   const listRef = useRef<HTMLDivElement>(null);
 
-  const hasUserMessages = messages.some((message) => message.author === 'user');
+  const suggestedQuestions = SUGGESTED_ENTRY_IDS.map((id) => KNOWLEDGE_COPY[locale][id].question);
+  const hasUserMessages = messages.length > 0;
 
   useEffect(() => {
     const list = listRef.current;
@@ -83,7 +83,7 @@ export function ChatWidget() {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        aria-label="Відкрити чат з асистентом"
+        aria-label={t.open}
         className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-black shadow-lg shadow-accent/20 transition-transform hover:scale-105"
       >
         <MessageCircle className="w-6 h-6" />
@@ -94,7 +94,7 @@ export function ChatWidget() {
   return (
     <section
       role="dialog"
-      aria-label="Асистент SerVision"
+      aria-label={t.title}
       className="fixed bottom-5 right-5 z-50 flex h-[min(560px,calc(100vh-2.5rem))] w-[min(380px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-line bg-canvas shadow-2xl"
     >
       <header className="flex items-center justify-between gap-3 border-b border-line bg-surface px-4 py-3">
@@ -103,14 +103,14 @@ export function ChatWidget() {
             <Bot className="w-4 h-4" />
           </span>
           <div>
-            <h2 className="text-sm font-semibold text-ink">Асистент SerVision</h2>
-            <p className="text-[11px] text-dim">Відповідає за документацією</p>
+            <h2 className="text-sm font-semibold text-ink">{t.title}</h2>
+            <p className="text-[11px] text-dim">{t.subtitle}</p>
           </div>
         </div>
         <button
           type="button"
           onClick={() => setIsOpen(false)}
-          aria-label="Закрити чат"
+          aria-label={t.close}
           className="rounded-lg p-1.5 text-dim hover:bg-surface-raised hover:text-ink"
         >
           <X className="w-4 h-4" />
@@ -118,14 +118,15 @@ export function ChatWidget() {
       </header>
 
       <div ref={listRef} aria-live="polite" className="flex-1 space-y-3 overflow-y-auto p-4">
+        <MessageBubble message={{ author: 'assistant', text: t.welcome }} />
         {messages.map((message) => (
           <MessageBubble key={message.id} message={message} />
         ))}
-        {isTyping && <TypingIndicator />}
+        {isTyping && <TypingIndicator label={t.typing} />}
 
         {!hasUserMessages && (
           <div className="flex flex-col items-start gap-2 pt-1">
-            {SUGGESTED_QUESTIONS.map((question) => (
+            {suggestedQuestions.map((question) => (
               <button
                 key={question}
                 type="button"
@@ -144,14 +145,14 @@ export function ChatWidget() {
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           maxLength={MAX_QUESTION_LENGTH}
-          placeholder="Ваше питання…"
-          aria-label="Ваше питання"
+          placeholder={t.placeholder}
+          aria-label={t.placeholder}
           className="flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-xs text-ink placeholder-dim focus:border-accent focus:outline-none"
         />
         <button
           type="submit"
           disabled={!draft.trim() || isTyping}
-          aria-label="Надіслати"
+          aria-label={t.send}
           className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-black transition-colors hover:bg-accent-hover disabled:opacity-40"
         >
           <Send className="w-3.5 h-3.5" />

@@ -1,4 +1,6 @@
-import { KNOWLEDGE_BASE, type KnowledgeEntry } from '../../content/knowledge-base';
+import { getKnowledgeEntry, KNOWLEDGE_COPY, KNOWLEDGE_ENTRY_IDS, type KnowledgeEntryId } from '../../content/knowledge-base';
+import { LOCALES, type Locale } from '../../i18n/locales';
+import { MESSAGES } from '../../i18n/messages';
 import { PATHS } from '../../routes/paths';
 import type { AnswerEngine, AssistantReply } from './assistant.types';
 
@@ -6,16 +8,7 @@ const PHRASE_WEIGHT = 2;
 const WORD_WEIGHT = 1;
 const MIN_SCORE = 1;
 
-const GREETING_STEMS = ['привіт', 'вітаю', 'добр', 'hello', 'hi', 'hey'] as const;
-
-const GREETING_REPLY: AssistantReply = {
-  text: 'Привіт! Я асистент SerVision. Запитайте про тарифи, деплой з GitHub, підключення сервера чи сповіщення в Telegram.',
-};
-
-const FALLBACK_REPLY: AssistantReply = {
-  text: 'Не знайшов точної відповіді на це питання. Перегляньте документацію або напишіть у підтримку — @ServerWatchBot чи support@serverwatch.io.',
-  link: { label: 'Відкрити документацію', to: PATHS.docs },
-};
+const GREETING_STEMS = ['привіт', 'вітаю', 'добр', 'hello', 'hi', 'hey', 'good'] as const;
 
 /** Lower-case, drop apostrophes and punctuation, collapse spaces. */
 function normalize(text: string): string {
@@ -27,8 +20,8 @@ function normalize(text: string): string {
     .trim();
 }
 
-function scoreEntry(entry: KnowledgeEntry, normalizedText: string, words: readonly string[]): number {
-  return entry.keywords.reduce((score, rawKeyword) => {
+function scoreKeywords(keywords: readonly string[], normalizedText: string, words: readonly string[]): number {
+  return keywords.reduce((score, rawKeyword) => {
     const keyword = normalize(rawKeyword);
     if (keyword.includes(' ')) {
       return normalizedText.includes(keyword) ? score + PHRASE_WEIGHT : score;
@@ -37,18 +30,22 @@ function scoreEntry(entry: KnowledgeEntry, normalizedText: string, words: readon
   }, 0);
 }
 
-function findBestEntry(question: string): KnowledgeEntry | null {
+/**
+ * Keywords of every language are checked, so a question typed in Ukrainian
+ * still matches while the site is in English (the answer uses the site language).
+ */
+function findBestEntryId(question: string): KnowledgeEntryId | null {
   const normalizedText = normalize(question);
   const words = normalizedText.split(' ');
 
-  let best: { entry: KnowledgeEntry; score: number } | null = null;
-  for (const entry of KNOWLEDGE_BASE) {
-    const score = scoreEntry(entry, normalizedText, words);
+  let best: { id: KnowledgeEntryId; score: number } | null = null;
+  for (const id of KNOWLEDGE_ENTRY_IDS) {
+    const score = Math.max(...LOCALES.map((locale) => scoreKeywords(KNOWLEDGE_COPY[locale][id].keywords, normalizedText, words)));
     if (score >= MIN_SCORE && (!best || score > best.score)) {
-      best = { entry, score };
+      best = { id, score };
     }
   }
-  return best?.entry ?? null;
+  return best?.id ?? null;
 }
 
 function isGreeting(question: string): boolean {
@@ -57,11 +54,16 @@ function isGreeting(question: string): boolean {
 }
 
 /** Pure, synchronous core — easy to unit-test. */
-export function answerFromKnowledgeBase(question: string): AssistantReply {
-  const entry = findBestEntry(question);
-  if (entry) return { text: entry.answer, link: entry.link };
-  if (isGreeting(question)) return GREETING_REPLY;
-  return FALLBACK_REPLY;
+export function answerFromKnowledgeBase(question: string, locale: Locale): AssistantReply {
+  const t = MESSAGES[locale].assistant;
+
+  const id = findBestEntryId(question);
+  if (id) {
+    const entry = getKnowledgeEntry(id, locale, t.learnMore);
+    return { text: entry.answer, link: entry.link };
+  }
+  if (isGreeting(question)) return { text: t.greeting };
+  return { text: t.fallback, link: { label: t.fallbackLink, to: PATHS.docs } };
 }
 
-export const localAnswerEngine: AnswerEngine = async (question) => answerFromKnowledgeBase(question);
+export const localAnswerEngine: AnswerEngine = async (question, locale) => answerFromKnowledgeBase(question, locale);

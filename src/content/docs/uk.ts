@@ -1,11 +1,12 @@
-import type { ContentDocument } from './content.types';
+import { BRAND } from '../../config/brand';
+import type { ContentDocument } from '../content.types';
 
-export const DOCS: ContentDocument = {
+export const docsUk: ContentDocument = {
   eyebrow: 'Documentation',
-  title: 'Документація SerVision',
+  title: `Документація ${BRAND.name}`,
   intro:
     'Короткий посібник: як підключити сервер, задеплоїти проєкт з GitHub і налаштувати сповіщення. Усі кроки виконуються з кабінету без ручного налаштування DevOps.',
-  updatedAt: '23 листопада 2026',
+  updatedAt: '7 грудня 2026',
   sections: [
     {
       id: 'quick-start',
@@ -29,7 +30,7 @@ export const DOCS: ContentDocument = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Моніторинг працює через легкий агент SerVision. Він надсилає метрики CPU, RAM, диска та мережі по HTTPS і не відкриває вхідних портів.',
+          text: `Моніторинг працює через легкий агент ${BRAND.name}. Він надсилає метрики CPU, RAM, диска та мережі по HTTPS і не відкриває вхідних портів.`,
         },
         {
           kind: 'list',
@@ -120,7 +121,7 @@ export const DOCS: ContentDocument = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Settings → Telegram → Connect. Відкрийте @ServerWatchBot і натисніть Start — акаунт прив’яжеться автоматично.',
+          text: `Settings → Telegram → Connect. Відкрийте ${BRAND.telegramBotHandle} і натисніть Start — акаунт прив’яжеться автоматично.`,
         },
         {
           kind: 'list',
@@ -151,8 +152,8 @@ export const DOCS: ContentDocument = {
         {
           kind: 'list',
           items: [
-            'Telegram: @ServerWatchBot.',
-            'Email: support@serverwatch.io.',
+            `Telegram: ${BRAND.telegramBotHandle}.`,
+            `Email: ${BRAND.supportEmail}.`,
             'Швидкі відповіді — в чаті асистента на сайті.',
           ],
         },

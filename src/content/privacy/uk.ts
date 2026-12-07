@@ -1,15 +1,16 @@
-import type { ContentDocument } from './content.types';
+import { BRAND } from '../../config/brand';
+import type { ContentDocument } from '../content.types';
 
 /**
  * Draft privacy policy.
  * Before publishing: fill in every [placeholder] and get the text reviewed by a lawyer.
  */
-export const PRIVACY: ContentDocument = {
+export const privacyUk: ContentDocument = {
   eyebrow: 'Privacy Policy',
   title: 'Політика конфіденційності',
   intro:
-    'Пояснюємо, які дані збирає SerVision, навіщо вони потрібні та як ви можете ними керувати.',
-  updatedAt: '23 листопада 2026',
+    `Пояснюємо, які дані збирає ${BRAND.name}, навіщо вони потрібні та як ви можете ними керувати.`,
+  updatedAt: '7 грудня 2026',
   sections: [
     {
       id: 'controller',
@@ -93,7 +94,7 @@ export const PRIVACY: ContentDocument = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Ми використовуємо лише технічно необхідні cookies та локальне сховище браузера для входу й налаштувань інтерфейсу. Чат-асистент на сайті відповідає на основі нашої документації. Ваші повідомлення в ньому не зберігаються на сервері.',
+          text: 'Ми використовуємо лише технічно необхідні cookies та локальне сховище браузера для входу й налаштувань інтерфейсу (наприклад, обраної мови). Чат-асистент на сайті відповідає на основі нашої документації. Ваші повідомлення в ньому не зберігаються на сервері.',
         },
       ],
     },
@@ -110,7 +111,7 @@ export const PRIVACY: ContentDocument = {
             'Подати скаргу Уповноваженому Верховної Ради України з прав людини.',
           ],
         },
-        { kind: 'paragraph', text: 'Щоб скористатися цими правами, напишіть на support@serverwatch.io.' },
+        { kind: 'paragraph', text: `Щоб скористатися цими правами, напишіть на ${BRAND.supportEmail}.` },
       ],
     },
     {
