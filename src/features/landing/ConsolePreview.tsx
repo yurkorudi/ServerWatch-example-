@@ -38,15 +38,15 @@ export function ConsolePreview() {
     <div aria-hidden className="mx-auto max-w-5xl pt-10">
       <div className="overflow-hidden rounded-2xl border border-line bg-surface text-left shadow-2xl">
         <div className="flex items-center justify-between border-b border-line bg-[#0d120f] px-4 py-3">
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 items-center gap-2">
             <span className="inline-block h-3 w-3 rounded-full bg-red-500/80" />
             <span className="inline-block h-3 w-3 rounded-full bg-amber-500/80" />
             <span className="inline-block h-3 w-3 rounded-full bg-emerald-500/80" />
-            <span className="ml-2 font-mono text-xs text-dim">
+            <span className="ml-2 truncate font-mono text-xs text-dim">
               {BRAND.name.toLowerCase()}-cli — agent@production-fra-core: ~
             </span>
           </div>
-          <div className="rounded bg-accent/10 px-2 py-0.5 font-mono text-xs text-accent">Status: 99.98% Uptime</div>
+          <div className="hidden shrink-0 rounded bg-accent/10 px-2 py-0.5 font-mono text-xs text-accent sm:block">Status: 99.98% Uptime</div>
         </div>
 
         <div className="grid grid-cols-1 gap-4 p-6 md:grid-cols-3">

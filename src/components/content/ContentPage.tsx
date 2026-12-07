@@ -37,7 +37,7 @@ export function ContentPage({ content }: ContentPageProps) {
           </ul>
         </nav>
 
-        <article className="max-w-3xl space-y-12">
+        <article className="min-w-0 max-w-3xl space-y-12">
           {document.sections.map((section) => (
             <section key={section.id} id={section.id} className="scroll-mt-24 space-y-4">
               <h2 className="text-xl font-bold text-ink">{section.title}</h2>
