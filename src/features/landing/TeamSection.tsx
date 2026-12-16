@@ -17,15 +17,21 @@ export function TeamSection() {
             <li key={member.id} className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-5">
               <span
                 aria-hidden
-                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-accent/10 font-mono text-lg font-bold text-accent"
+                className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-accent/30 bg-accent/10 font-mono text-lg font-bold text-accent"
               >
-                {member.initials}
+                {member.photo ? (
+                  <img src={member.photo} alt="" loading="lazy" className="h-full w-full object-cover" />
+                ) : (
+                  member.initials
+                )}
               </span>
               <div className="min-w-0 flex-1 space-y-1">
-                <h3 className="truncate text-base font-bold text-ink">{member.name[locale]}</h3>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <h3 className="text-base font-bold text-ink">{member.name[locale]}</h3>
+                  {member.links.length > 0 && <SocialLinks links={member.links} size="sm" />}
+                </div>
                 <p className="text-xs text-muted">{member.role[locale]}</p>
               </div>
-              {member.links.length > 0 && <SocialLinks links={member.links} size="sm" />}
             </li>
           ))}
         </ul>
