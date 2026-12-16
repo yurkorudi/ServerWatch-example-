@@ -6,6 +6,6 @@
  */
 export const BRAND = {
   name: 'SerVision',
-  telegramBotHandle: '@ServerWatchBot',
+  telegramBotHandle: '@SmmAgeSupportBot',
   supportEmail: 'support@serverwatch.io',
 } as const;
